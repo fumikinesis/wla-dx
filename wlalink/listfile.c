@@ -373,7 +373,7 @@ int listfile_write_listfiles(void) {
       while (current_linenumber < listfileitems_ptr[j]->linenumber-1) {
         for (o = 0; o < chars; o++)
           fprintf(f, " ");
-        while (1) {
+        while (m < file_size) {
           if (source_file[m] == 0xA) {
             m++;
             if (m < file_size && source_file[m] == 0xD)
@@ -384,6 +384,10 @@ int listfile_write_listfiles(void) {
           }
           else
             fprintf(f, "%c", source_file[m++]);
+        }
+        if (m >= file_size) {
+          current_linenumber++;
+          fprintf(f, "\n");
         }
       }
 
